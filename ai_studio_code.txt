@@ -1,0 +1,6 @@
+{
+  "name": "HealthCrop",
+  "description": "Agricultural & Climate Resilience advisory app for farmers with leaf disease analysis, local weather advisories, and safe treatment schedules.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

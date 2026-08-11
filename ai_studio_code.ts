@@ -1,0 +1,17 @@
+export interface LanguageOption {
+  code: LanguageCode;
+  name: string;
+  nativeName: string;
+  flag: string;
+}
+
+export const LANGUAGES: LanguageOption[] = [
+  { code: "en", name: "English", nativeName: "English", flag: "🇬🇧" },
+  { code: "hi", name: "Hindi", nativeName: "हिन्दी", flag: "🇮🇳" },
+  { code: "te", name: "Telugu", nativeName: "తెలుగు", flag: "🌱" },
+  { code: "pa", name: "Punjabi", nativeName: "ਪੰਜਾਬੀ", flag: "🌾" },
+  { code: "mr", name: "Marathi", nativeName: "मराठी", flag: "🚩" },
+  { code: "ta", name: "Tamil", nativeName: "தமிழ்", flag: "🌴" },
+  { code: "bn", name: "Bengali", nativeName: "বাংলা", flag: "🐟" },
+  { code: "gu", name: "Gujarati", nativeName: "ગુજરાતી", flag: "🏺" },
+];

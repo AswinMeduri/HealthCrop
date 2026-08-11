@@ -1,0 +1,52 @@
+// Live GPS location state initialization and continuous watching
+const [liveLocation, setLiveLocation] = useState<LiveLocationData>({ isLive: false, isLoading: false });
+const [isContinuousGps, setIsContinuousGps] = useState<boolean>(true);
+
+const fetchLiveGps = useCallback(() => {
+  if (!navigator.geolocation) return;
+
+  setLiveLocation((prev) => ({ ...prev, isLoading: true, error: undefined }));
+
+  navigator.geolocation.getCurrentPosition(
+    async (pos) => {
+      const lat = pos.coords.latitude;
+      const lon = pos.coords.longitude;
+      const acc = pos.coords.accuracy;
+
+      try {
+        const res = await fetch(`/api/reverse-geocode?lat=${lat}&lon=${lon}`);
+        const geoData = await res.json();
+
+        setLiveLocation({
+          isLive: true,
+          latitude: lat,
+          longitude: lon,
+          accuracy: acc,
+          district: geoData.district || geoData.city || "Field Zone",
+          state: geoData.state || "Agricultural Belt",
+          formattedAddress: geoData.displayName || `${lat.toFixed(4)}°N, ${lon.toFixed(4)}°E`,
+          lastUpdated: new Date(),
+          isLoading: false,
+        });
+
+        if (geoData.district) {
+          setLocation(`${geoData.district}, ${geoData.state || ""}`);
+        }
+      } catch {
+        setLiveLocation({
+          isLive: true,
+          latitude: lat,
+          longitude: lon,
+          accuracy: acc,
+          formattedAddress: `${lat.toFixed(4)}°N, ${lon.toFixed(4)}°E`,
+          lastUpdated: new Date(),
+          isLoading: false,
+        });
+      }
+    },
+    (err) => {
+      setLiveLocation({ isLive: false, isLoading: false, error: err.message });
+    },
+    { enableHighAccuracy: true, timeout: 12000, maximumAge: 5000 }
+  );
+}, []);
